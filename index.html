@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DriveX Academy — Professional Driving School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div id="cursor-ring"></div>
+  <div id="cursor-dot"></div>
+
+  <!-- Scroll progress bar -->
+  <div id="scroll-bar"></div>
+
+  <!-- Alert / notification -->
+  <div id="alert-box">
+    <span id="alert-icon">✓</span>
+    <span id="alert-msg">Message</span>
+    <button id="alert-close" onclick="closeAlert()">✕</button>
+  </div>
+
+  <!-- Booking confirmation modal -->
+  <div id="modal-overlay" onclick="closeModal()">
+    <div id="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3>Confirm Booking</h3>
+        <button class="modal-x" onclick="closeModal()">✕</button>
+      </div>
+      <p class="modal-sub">Review your lesson details before confirming.</p>
+      <div id="modal-details"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-yellow" onclick="confirmBooking()">Confirm Lesson</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       PUBLIC WEBSITE
+  ═══════════════════════════════════════════ -->
+  <div id="app-public">
+
+    <!-- Sidebar navigation -->
+    <div id="sb-backdrop" onclick="closeSidebar()"></div>
+    <nav id="sidebar">
+      <div class="sb-logo">Drive<span>X</span></div>
+      <div class="sb-links">
+        <a href="#hero"        onclick="closeSidebar()"><span class="sb-icon">🏠</span>Home</a>
+        <a href="#about"       onclick="closeSidebar()"><span class="sb-icon">ℹ️</span>About</a>
+        <a href="#courses-sec" onclick="closeSidebar()"><span class="sb-icon">📚</span>Courses</a>
+        <a href="#instructors" onclick="closeSidebar()"><span class="sb-icon">👨‍🏫</span>Instructors</a>
+        <a href="#enroll-sec"  onclick="closeSidebar()"><span class="sb-icon">📋</span>Enroll</a>
+        <a href="#contact-sec" onclick="closeSidebar()"><span class="sb-icon">📞</span>Contact</a>
+      </div>
+      <button class="sb-close" onclick="closeSidebar()">✕ Close Menu</button>
+    </nav>
+
+    <!-- Top navigation -->
+    <header id="pub-header">
+      <div class="nav-brand">
+        <button id="hamburger" onclick="toggleSidebar()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+        <a href="#hero" class="brand-logo">Drive<span>X</span></a>
+      </div>
+      <nav class="nav-menu">
+        <a href="#about">About</a>
+        <a href="#courses-sec">Courses</a>
+        <a href="#instructors">Instructors</a>
+        <a href="#enroll-sec">Enroll</a>
+        <a href="#contact-sec">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm" onclick="showLogin()">Student Login</button>
+        <button class="btn btn-yellow btn-sm" onclick="showLogin()">Get Started</button>
+      </div>
+    </header>
+
+    <!-- ── HERO ── -->
+    <section id="hero">
+      <div class="hero-bg-grid" id="heroGrid"></div>
+      <div class="hero-glow"></div>
+      <div class="road-lines" aria-hidden="true">
+        <div class="road-line" style="animation-delay:0s;   height:50px;"></div>
+        <div class="road-line" style="animation-delay:.44s; height:34px;"></div>
+        <div class="road-line" style="animation-delay:.88s; height:66px;"></div>
+        <div class="road-line" style="animation-delay:1.32s;height:46px;"></div>
+      </div>
+      <div class="hero-inner" id="heroInner">
+        <div class="hero-badge">🏆 Philippines #1 LTO-Accredited Driving School</div>
+        <h1 class="hero-title">Drive<em>X</em><br>Academy</h1>
+        <p class="hero-sub">Professional driving education with certified instructors, flexible scheduling, and a complete learning platform — from your first lesson to your LTO license.</p>
+        <div class="hero-btns">
+          <button class="btn btn-yellow btn-lg" onclick="showLogin()">Enroll Now →</button>
+          <a href="#courses-sec" class="btn btn-ghost btn-lg">View Courses</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="stat-n">4,800+</span><span class="stat-l">Graduates</span></div>
+        <div class="hero-stat"><span class="stat-n">98%</span><span class="stat-l">LTO Pass Rate</span></div>
+        <div class="hero-stat"><span class="stat-n">24</span><span class="stat-l">Certified Instructors</span></div>
+        <div class="hero-stat"><span class="stat-n">15 yrs</span><span class="stat-l">Experience</span></div>
+      </div>
+      <div class="scroll-cue">Scroll<span></span></div>
+    </section>
+
+    <!-- ── ABOUT ── -->
+    <section id="about" class="pub-sec">
+      <div class="container">
+        <p class="kicker rev">Why Choose Us</p>
+        <h2 class="sec-title rev d1">The Complete Driving<br><em>School Experience</em></h2>
+        <p class="sec-desc rev d2">We combine professional in-person instruction with an interactive online portal — so you learn faster, track progress, and pass the exam with confidence.</p>
+        <div class="feature-grid">
+          <div class="feature-card rev"
+               onmouseenter="this.style.borderTopColor='var(--y)'"
+               onmouseleave="this.style.borderTopColor='transparent'">
+            <div class="fc-icon">🚗</div>
+            <h3>Expert Instruction</h3>
+            <p>Learn from LTO-accredited instructors with an average of 12 years of teaching experience and a 98% student pass rate.</p>
+          </div>
+          <div class="feature-card rev d1"
+               onmouseenter="this.style.borderTopColor='var(--y)'"
+               onmouseleave="this.style.borderTopColor='transparent'">
+            <div class="fc-icon">📅</div>
+            <h3>Flexible Scheduling</h3>
+            <p>Book lessons on your own schedule — morning, afternoon, or weekend sessions. Our calendar system makes it instant.</p>
+          </div>
+          <div class="feature-card rev d2"
+               onmouseenter="this.style.borderTopColor='var(--y)'"
+               onmouseleave="this.style.borderTopColor='transparent'">
+            <div class="fc-icon">📋</div>
+            <h3>LTO Exam Preparation</h3>
+            <p>Interactive theory quizzes modeled on actual LTO exam questions. Practice as many times as you need — all included.</p>
+          </div>
+          <div class="feature-card rev d3"
+               onmouseenter="this.style.borderTopColor='var(--y)'"
+               onmouseleave="this.style.borderTopColor='transparent'">
+            <div class="fc-icon">🎬</div>
+            <h3>Video Lesson Library</h3>
+            <p>Stream practical and theory videos anytime, on any device. Learn road rules before your in-car sessions.</p>
+          </div>
+          <div class="feature-card rev"
+               onmouseenter="this.style.borderTopColor='var(--y)'"
+               onmouseleave="this.style.borderTopColor='transparent'">
+            <div class="fc-icon">📊</div>
+            <h3>Progress Dashboard</h3>
+            <p>Your student portal shows completed hours, quiz scores, upcoming lessons, and your road to the LTO exam — all in one place.</p>
+          </div>
+          <div class="feature-card rev d1"
+               onmouseenter="this.style.borderTopColor='var(--y)'"
+               onmouseleave="this.style.borderTopColor='transparent'">
+            <div class="fc-icon">🛡️</div>
+            <h3>Safety First</h3>
+            <p>All vehicles are dual-control and regularly maintained. Every lesson is conducted by insured, background-checked instructors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── COURSES ── -->
+    <section id="courses-sec" class="pub-sec dark-bg">
+      <div class="container">
+        <p class="kicker rev">Our Programs</p>
+        <h2 class="sec-title rev d1">Choose Your <em>Course</em></h2>
+        <p class="sec-desc rev d2">From complete beginner packages to advanced defensive driving — we have a program for every driver.</p>
+        <div class="course-grid">
+
+          <div class="course-card rev"
+               onmouseenter="cardHover(this, true)"
+               onmouseleave="cardHover(this, false)"
+               ondblclick="showLogin()">
+            <div class="cc-thumb" style="background:linear-gradient(135deg,#181208,#26200c);">🚗</div>
+            <div class="cc-body">
+              <span class="cc-level">Beginner</span>
+              <h3>Complete Starter Package</h3>
+              <p>Theory, practical driving, and full LTO exam preparation. Everything from zero to your license in one package.</p>
+              <div class="cc-meta">
+                <span>⏱ 40 hours</span>
+                <span>📍 10 lessons</span>
+                <span>⭐ 4.9</span>
+              </div>
+            </div>
+            <div class="cc-foot">
+              <span class="cc-price">₱8,500</span>
+              <button class="btn btn-yellow btn-sm" onclick="handleEnroll('Complete Starter Package')">Enroll Now</button>
+            </div>
+          </div>
+
+          <div class="course-card rev d1"
+               onmouseenter="cardHover(this, true)"
+               onmouseleave="cardHover(this, false)"
+               ondblclick="showLogin()">
+            <div class="cc-thumb" style="background:linear-gradient(135deg,#0a1018,#0e1828);">🛡️</div>
+            <div class="cc-body">
+              <span class="cc-level">Intermediate</span>
+              <h3>Defensive Driving</h3>
+              <p>Advanced highway techniques, hazard recognition, night driving, and strategies for adverse weather conditions.</p>
+              <div class="cc-meta">
+                <span>⏱ 20 hours</span>
+                <span>📍 6 lessons</span>
+                <span>⭐ 4.8</span>
+              </div>
+            </div>
+            <div class="cc-foot">
+              <span class="cc-price">₱4,500</span>
+              <button class="btn btn-yellow btn-sm" onclick="handleEnroll('Defensive Driving')">Enroll Now</button>
+            </div>
+          </div>
+
+          <div class="course-card rev d2"
+               onmouseenter="cardHover(this, true)"
+               onmouseleave="cardHover(this, false)"
+               ondblclick="showLogin()">
+            <div class="cc-thumb" style="background:linear-gradient(135deg,#0a1a0e,#0e2014);">🔄</div>
+            <div class="cc-body">
+              <span class="cc-level">Refresher</span>
+              <h3>Skill Refresher</h3>
+              <p>For licensed drivers who want to sharpen skills, update knowledge of new traffic laws, or rebuild road confidence.</p>
+              <div class="cc-meta">
+                <span>⏱ 8 hours</span>
+                <span>📍 3 lessons</span>
+                <span>⭐ 4.7</span>
+              </div>
+            </div>
+            <div class="cc-foot">
+              <span class="cc-price">₱2,200</span>
+              <button class="btn btn-yellow btn-sm" onclick="handleEnroll('Skill Refresher')">Enroll Now</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── INSTRUCTORS ── -->
+    <section id="instructors" class="pub-sec">
+      <div class="container">
+        <p class="kicker rev">Meet the Team</p>
+        <h2 class="sec-title rev d1">Our <em>Instructors</em></h2>
+        <p class="sec-desc rev d2" style="margin-bottom:40px;">All our instructors are LTO-accredited, background-checked, and trained in defensive driving and student communication.</p>
+        <div class="inst-grid">
+
+          <div class="inst-card rev"
+               onmouseenter="instHover(this, true)"
+               onmouseleave="instHover(this, false)">
+            <div class="inst-av">👨‍🏫</div>
+            <h3>Mang Cesar</h3>
+            <p class="inst-role">Senior Instructor · 18 yrs</p>
+            <div class="inst-stars">★★★★★</div>
+            <p class="inst-bio">Specializes in beginner students and highway driving. Known for patience and clear communication.</p>
+            <span class="inst-badge">420 students trained</span>
+          </div>
+
+          <div class="inst-card rev d1"
+               onmouseenter="instHover(this, true)"
+               onmouseleave="instHover(this, false)">
+            <div class="inst-av">👩‍🏫</div>
+            <h3>Ma'am Rosa</h3>
+            <p class="inst-role">Theory Specialist · 12 yrs</p>
+            <div class="inst-stars">★★★★★</div>
+            <p class="inst-bio">Expert in LTO exam preparation, road sign recognition, and traffic law. Top-rated by students.</p>
+            <span class="inst-badge">310 students trained</span>
+          </div>
+
+          <div class="inst-card rev d2"
+               onmouseenter="instHover(this, true)"
+               onmouseleave="instHover(this, false)">
+            <div class="inst-av">👨‍🚗</div>
+            <h3>Sir Bobet</h3>
+            <p class="inst-role">Road Practice Expert · 9 yrs</p>
+            <div class="inst-stars">★★★★☆</div>
+            <p class="inst-bio">Focuses on practical road skills — parking, turning, and real-world traffic navigation in Cebu.</p>
+            <span class="inst-badge">275 students trained</span>
+          </div>
+
+          <div class="inst-card rev d3"
+               onmouseenter="instHover(this, true)"
+               onmouseleave="instHover(this, false)">
+            <div class="inst-av">👩‍🚗</div>
+            <h3>Ma'am Leni</h3>
+            <p class="inst-role">Defensive Driving · 7 yrs</p>
+            <div class="inst-stars">★★★★★</div>
+            <p class="inst-bio">Expert in defensive driving and adverse conditions. Teaches night driving and rain navigation modules.</p>
+            <span class="inst-badge">198 students trained</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ENROLL FORM ── -->
+    <section id="enroll-sec" class="pub-sec dark-bg">
+      <div class="container">
+        <div class="enroll-layout">
+
+          <div class="enroll-info">
+            <p class="kicker rev">Enroll Today</p>
+            <h2 class="sec-title rev d1">Start Your <em>Driving Journey</em></h2>
+            <p class="sec-desc rev d2" style="margin-bottom:28px;">Fill out the form and our team will contact you within 24 hours to confirm your enrollment and schedule your first session.</p>
+            <ul class="enroll-perks">
+              <li class="rev"><span>✅</span>LTO-accredited curriculum</li>
+              <li class="rev d1"><span>🏆</span>98% first-time pass rate</li>
+              <li class="rev d2"><span>📅</span>Flexible morning &amp; afternoon schedules</li>
+              <li class="rev d3"><span>🚗</span>Dual-control training vehicles</li>
+              <li class="rev"><span>🎬</span>Free access to online lesson library</li>
+              <li class="rev d1"><span>📞</span>Dedicated student support line</li>
+            </ul>
+          </div>
+
+          <div class="form-box rev d2">
+            <h3 class="form-title">Enrollment Inquiry</h3>
+            <div class="form-row-2">
+              <div class="fg">
+                <label for="ef-fname">First Name *</label>
+                <input type="text" id="ef-fname" placeholder="Juan" oninput="clearFormStatus()" />
+              </div>
+              <div class="fg">
+                <label for="ef-lname">Last Name *</label>
+                <input type="text" id="ef-lname" placeholder="dela Cruz" oninput="clearFormStatus()" />
+              </div>
+            </div>
+            <div class="fg">
+              <label for="ef-email">Email Address *</label>
+              <input type="email" id="ef-email" placeholder="juan@email.com" oninput="clearFormStatus()" />
+            </div>
+            <div class="fg">
+              <label for="ef-phone">Phone Number *</label>
+              <input type="tel" id="ef-phone" placeholder="+63 9XX XXX XXXX" oninput="clearFormStatus()" />
+            </div>
+            <div class="fg">
+              <label for="ef-course">Interested Course *</label>
+              <select id="ef-course" onchange="clearFormStatus()">
+                <option value="">— Select a course —</option>
+                <option>Complete Starter Package</option>
+                <option>Defensive Driving</option>
+                <option>Skill Refresher</option>
+                <option>Night &amp; Adverse Driving</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="ef-schedule">Preferred Schedule</label>
+              <select id="ef-schedule">
+                <option value="">— Select schedule —</option>
+                <option>Morning (8AM – 12PM)</option>
+                <option>Afternoon (1PM – 5PM)</option>
+                <option>Weekends Only</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="ef-msg">Message / Special Requests</label>
+              <textarea id="ef-msg" placeholder="Any questions or special requirements..."></textarea>
+            </div>
+            <button class="btn btn-yellow btn-full" onclick="submitEnroll()">Submit Inquiry →</button>
+            <p class="form-feedback" id="ef-feedback"></p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PARALLAX BANNER ── -->
+    <div id="parallax-banner">
+      <div class="p-bg"   id="pBg"></div>
+      <div class="p-grid" id="pGrid"></div>
+      <div class="p-road" id="pRoad"></div>
+      <div class="p-content" id="pContent">
+        <h2>Ready to Hit the <em>Road?</em></h2>
+        <p>Join 4,800+ graduates who trusted DriveX Academy</p>
+        <button class="btn btn-yellow btn-lg" style="margin-top:24px;" onclick="showLogin()">Get Started Today →</button>
+      </div>
+    </div>
+
+    <!-- ── CONTACT ── -->
+    <section id="contact-sec" class="pub-sec">
+      <div class="container">
+        <div class="contact-layout">
+          <div>
+            <p class="kicker rev">Contact Us</p>
+            <h2 class="sec-title rev d1">Get in <em>Touch</em></h2>
+            <p class="sec-desc rev d2">Have a question? Our team is happy to help. Visit us at our main branch or reach out online.</p>
+            <div class="contact-items">
+              <div class="contact-item rev">
+                <div class="ci-icon">📍</div>
+                <div><strong>Main Branch</strong><p>123 Rizal Avenue, Cebu City, 6000</p></div>
+              </div>
+              <div class="contact-item rev d1">
+                <div class="ci-icon">📞</div>
+                <div><strong>Phone / SMS</strong><p>+63 32 255-8888 · +63 917 555-0000</p></div>
+              </div>
+              <div class="contact-item rev d2">
+                <div class="ci-icon">✉️</div>
+                <div><strong>Email</strong><p>info@drivex.ph</p></div>
+              </div>
+              <div class="contact-item rev d3">
+                <div class="ci-icon">🕐</div>
+                <div><strong>Office Hours</strong><p>Monday – Saturday · 8:00 AM – 6:00 PM</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="form-box rev d2">
+            <h3 class="form-title">Send a Message</h3>
+            <div class="fg">
+              <label for="ct-name">Full Name</label>
+              <input type="text" id="ct-name" placeholder="Juan dela Cruz" />
+            </div>
+            <div class="fg">
+              <label for="ct-email">Email</label>
+              <input type="email" id="ct-email" placeholder="juan@email.com" />
+            </div>
+            <div class="fg">
+              <label for="ct-subject">Subject</label>
+              <select id="ct-subject">
+                <option value="">— Select topic —</option>
+                <option>Course Inquiry</option>
+                <option>Scheduling</option>
+                <option>Pricing</option>
+                <option>Complaint / Feedback</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="ct-msg">Message</label>
+              <textarea id="ct-msg" placeholder="Write your message here..."></textarea>
+            </div>
+            <button class="btn btn-yellow btn-full" onclick="submitContact()">Send Message →</button>
+            <p class="form-feedback" id="ct-feedback"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="pub-footer">
+      <div class="container">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <div class="foot-logo">Drive<span>X</span></div>
+            <p>LTO-accredited driving school serving Cebu City and nearby areas since 2009. LTMS compliant.</p>
+          </div>
+          <div class="foot-col">
+            <h4>Programs</h4>
+            <ul>
+              <li><a href="#courses-sec">Beginner Package</a></li>
+              <li><a href="#courses-sec">Defensive Driving</a></li>
+              <li><a href="#courses-sec">Skill Refresher</a></li>
+              <li><a href="#courses-sec">Night Driving</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#instructors">Our Instructors</a></li>
+              <li><a href="#contact-sec">Branches</a></li>
+              <li><a href="#contact-sec">Careers</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#contact-sec">Contact Us</a></li>
+              <li><a href="#enroll-sec">Enrollment</a></li>
+              <li><a href="#" onclick="showLogin();return false;">Student Portal</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>© 2025 DriveX Academy. All rights reserved.</span>
+          <span>LTO Accredited · LTMS Compliant · Cebu City, PH</span>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /app-public -->
+
+
+  <!-- ═══════════════════════════════════════════
+       LOGIN / REGISTER PAGE
+  ═══════════════════════════════════════════ -->
+  <div id="app-login" class="hidden">
+    <div class="auth-wrap">
+
+      <!-- Left branding -->
+      <div class="auth-left">
+        <div class="al-bg"></div>
+        <div class="al-glow"></div>
+        <div class="al-content">
+          <div class="al-logo">Drive<span>X</span></div>
+          <div class="al-tagline">Student Portal</div>
+          <p class="al-desc">Access your full student dashboard — track lessons, book sessions, take theory quizzes, and watch instructional videos anytime.</p>
+          <div class="al-features">
+            <div class="al-feat"><span>📅</span><div><strong>Book Lessons</strong><p>Schedule sessions from the calendar</p></div></div>
+            <div class="al-feat"><span>🎬</span><div><strong>Video Library</strong><p>Stream theory &amp; practical lessons</p></div></div>
+            <div class="al-feat"><span>📝</span><div><strong>Theory Quizzes</strong><p>LTO-style practice tests</p></div></div>
+            <div class="al-feat"><span>📊</span><div><strong>Progress Tracking</strong><p>Hours, scores, and upcoming lessons</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right form -->
+      <div class="auth-right">
+        <div class="auth-form-wrap">
+          <h2 id="auth-title">Welcome Back</h2>
+          <p id="auth-sub" class="auth-sub">Sign in to your student account</p>
+
+          <div class="tab-bar">
+            <button class="tab-btn active" id="tab-login"    onclick="switchTab('login')">Log In</button>
+            <button class="tab-btn"        id="tab-register" onclick="switchTab('register')">Register</button>
+          </div>
+
+          <!-- Login -->
+          <div id="form-login">
+            <div class="fg">
+              <label for="li-email">Email Address</label>
+              <input type="email" id="li-email" placeholder="student@drivex.ph"
+                onkeydown="onAuthKey(event)"
+                oninput="liveValidateEmail(this)" />
+            </div>
+            <div class="fg">
+              <label for="li-pass">Password</label>
+              <input type="password" id="li-pass" placeholder="Enter your password"
+                onkeydown="onAuthKey(event)" />
+            </div>
+            <div class="auth-options">
+              <label class="check-label">
+                <input type="checkbox" id="li-remember" /> Remember me
+              </label>
+              <a href="#" class="link-sm">Forgot password?</a>
+            </div>
+            <button class="btn btn-yellow btn-full" style="padding:13px;" onclick="doLogin()">Sign In →</button>
+            <p class="auth-hint">Enter any email &amp; password to demo the portal &nbsp;·&nbsp; <a href="#" onclick="showPublic();return false;">← Back to site</a></p>
+          </div>
+
+          <!-- Register -->
+          <div id="form-register" class="hidden">
+            <div class="form-row-2">
+              <div class="fg">
+                <label>First Name</label>
+                <input type="text" id="reg-fname" placeholder="Juan" />
+              </div>
+              <div class="fg">
+                <label>Last Name</label>
+                <input type="text" id="reg-lname" placeholder="dela Cruz" />
+              </div>
+            </div>
+            <div class="fg">
+              <label>Email Address</label>
+              <input type="email" id="reg-email" placeholder="juan@email.com" oninput="liveValidateEmail(this)" />
+            </div>
+            <div class="fg">
+              <label>Password</label>
+              <input type="password" id="reg-pass" placeholder="Create a strong password" oninput="checkPwStrength(this)" />
+              <div class="pw-strength-bar"><div class="pw-fill" id="pw-fill"></div></div>
+              <span class="pw-label" id="pw-label"></span>
+            </div>
+            <div class="fg">
+              <label>Interested Course</label>
+              <select id="reg-course">
+                <option value="">— Select a course —</option>
+                <option>Complete Starter Package</option>
+                <option>Defensive Driving</option>
+                <option>Skill Refresher</option>
+              </select>
+            </div>
+            <button class="btn btn-yellow btn-full" style="padding:13px;" onclick="doRegister()">Create Account →</button>
+            <p class="auth-hint"><a href="#" onclick="showPublic();return false;">← Back to site</a></p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div><!-- /app-login -->
+
+
+  <!-- ═══════════════════════════════════════════
+       STUDENT PORTAL
+  ═══════════════════════════════════════════ -->
+  <div id="app-portal" class="hidden">
+
+    <!-- Portal sidebar -->
+    <nav id="p-sidebar">
+      <div class="psb-top">
+        <div class="psb-logo-box">DR</div>
+        <div>
+          <div class="psb-logo">Drive<span>X</span></div>
+          <div class="psb-sub">Student Portal</div>
+        </div>
+      </div>
+      <div class="psb-user">
+        <div class="psb-av" id="psb-av">JD</div>
+        <div>
+          <div class="psb-name" id="psb-name">Juan dela Cruz</div>
+          <div class="psb-role">Enrolled · Beginner Package</div>
+        </div>
+      </div>
+      <nav class="psb-nav">
+        <div class="psb-group">Main</div>
+        <button class="psb-item active" onclick="gotoPage('dashboard', this)"><span>📊</span>Dashboard</button>
+        <button class="psb-item" onclick="gotoPage('courses', this)"><span>📚</span>My Courses</button>
+        <button class="psb-item" onclick="gotoPage('schedule', this)"><span>📅</span>Book a Lesson<span class="psb-dot"></span></button>
+        <button class="psb-item" onclick="gotoPage('lessons', this)"><span>🎬</span>Video Lessons</button>
+        <div class="psb-group">Learning</div>
+        <button class="psb-item" onclick="gotoPage('quiz', this)"><span>📝</span>Theory Quiz</button>
+        <div class="psb-group">Account</div>
+        <button class="psb-item" onclick="gotoPage('profile', this)"><span>👤</span>My Profile</button>
+      </nav>
+      <div class="psb-foot">
+        <button class="psb-logout" onclick="doLogout()">🚪 Sign Out</button>
+      </div>
+    </nav>
+
+    <!-- Portal topbar -->
+    <header id="p-topbar">
+      <div class="pt-left">
+        <span class="pt-title" id="pt-title">Dashboard</span>
+      </div>
+      <div class="pt-right">
+        <span class="pt-winsize">📐 <span id="win-size-lbl">--×--</span></span>
+        <div class="pt-notif" onclick="showAlert('You have 2 upcoming lessons this week.', 'info')">
+          🔔<div class="pt-notif-dot"></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="showPublic()">← Public Site</button>
+      </div>
+    </header>
+
+    <!-- Portal pages -->
+    <main id="p-main">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="p-page active" id="page-dashboard">
+        <div class="pg-head">
+          <h1>Good morning, <span id="p-firstname">Juan</span>! 👋</h1>
+          <p>Here's your progress and upcoming schedule.</p>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card" onclick="gotoPage('lessons', null)">
+            <div class="sc-icon">⏱️</div>
+            <div class="sc-num">24</div>
+            <div class="sc-lbl">Hours Completed</div>
+            <div class="sc-trend up">↑ 4 hrs this week</div>
+          </div>
+          <div class="stat-card" onclick="gotoPage('schedule', null)">
+            <div class="sc-icon">📅</div>
+            <div class="sc-num">7</div>
+            <div class="sc-lbl">Lessons Done</div>
+            <div class="sc-trend up">↑ 2 this week</div>
+          </div>
+          <div class="stat-card" onclick="gotoPage('quiz', null)">
+            <div class="sc-icon">📝</div>
+            <div class="sc-num">86%</div>
+            <div class="sc-lbl">Quiz Average</div>
+            <div class="sc-trend up">↑ 5% improved</div>
+          </div>
+          <div class="stat-card" onclick="gotoPage('quiz', null)">
+            <div class="sc-icon">🎯</div>
+            <div class="sc-num">18</div>
+            <div class="sc-lbl">Days to Exam</div>
+            <div class="sc-trend" style="color:var(--amber);">Exam approaching</div>
+          </div>
+        </div>
+
+        <div class="dash-cols">
+          <div class="dash-card">
+            <div class="dc-head">
+              <h3>Course Progress</h3>
+              <span class="status-pill">In Progress</span>
+            </div>
+            <div class="prog-row">
+              <div class="prog-label"><span>Theory &amp; Road Signs</span><span>90%</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:90%"></div></div>
+            </div>
+            <div class="prog-row">
+              <div class="prog-label"><span>Practical Driving</span><span>60%</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:60%"></div></div>
+            </div>
+            <div class="prog-row">
+              <div class="prog-label"><span>Defensive Driving</span><span>35%</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:35%"></div></div>
+            </div>
+            <div class="prog-row">
+              <div class="prog-label"><span>LTO Exam Simulator</span><span>75%</span></div>
+              <div class="prog-track"><div class="prog-fill" style="width:75%"></div></div>
+            </div>
+            <div class="quick-actions">
+              <button class="qa-btn" onclick="gotoPage('lessons', null)">🎬 Continue Lessons</button>
+              <button class="qa-btn" onclick="gotoPage('quiz', null)">📝 Take Quiz</button>
+              <button class="qa-btn" onclick="gotoPage('schedule', null)">📅 Book Lesson</button>
+              <button class="qa-btn" onclick="showAlert('Full progress report coming soon!', 'info')">📈 Full Report</button>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <div class="dc-head"><h3>Upcoming Lessons</h3></div>
+            <div class="sched-list">
+              <div class="sched-row">
+                <div class="sched-date"><div class="sd-num">28</div><div class="sd-mon">MAR</div></div>
+                <div class="sched-info"><strong>Practical Driving #8</strong><p>Sir Bobet · 9:00 AM · 2 hrs</p></div>
+                <span class="sched-dot amber"></span>
+              </div>
+              <div class="sched-row">
+                <div class="sched-date"><div class="sd-num">30</div><div class="sd-mon">MAR</div></div>
+                <div class="sched-info"><strong>Theory Review Session</strong><p>Ma'am Rosa · 2:00 PM · 1 hr</p></div>
+                <span class="sched-dot blue"></span>
+              </div>
+              <div class="sched-row">
+                <div class="sched-date"><div class="sd-num">02</div><div class="sd-mon">APR</div></div>
+                <div class="sched-info"><strong>Highway Driving</strong><p>Mang Cesar · 8:00 AM · 3 hrs</p></div>
+                <span class="sched-dot green"></span>
+              </div>
+              <div class="sched-row">
+                <div class="sched-date"><div class="sd-num">05</div><div class="sd-mon">APR</div></div>
+                <div class="sched-info"><strong>Night Driving Module</strong><p>Ma'am Leni · 6:00 PM · 2 hrs</p></div>
+                <span class="sched-dot amber"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── MY COURSES ── -->
+      <div class="p-page" id="page-courses">
+        <div class="pg-head"><h1>My Courses</h1><p>Manage your enrolled programs and explore available courses.</p></div>
+        <div class="course-filter-row">
+          <button class="fc-chip active" onclick="filterPortalCourses('all', this)">All Courses</button>
+          <button class="fc-chip" onclick="filterPortalCourses('enrolled', this)">Enrolled</button>
+          <button class="fc-chip" onclick="filterPortalCourses('available', this)">Available</button>
+          <div class="course-search">
+            <span>🔍</span>
+            <input type="text" id="course-search" placeholder="Search courses..."
+              onkeyup="searchPortalCourses(this.value)" />
+          </div>
+        </div>
+        <div class="portal-course-grid" id="portal-courses">
+
+          <div class="pc-card" data-cat="enrolled"
+               onmouseenter="cardHover(this, true)"
+               onmouseleave="cardHover(this, false)">
+            <div class="pcc-thumb" style="background:linear-gradient(135deg,#181208,#24180a);">🚗</div>
+            <div class="pcc-body">
+              <span class="cc-level">Enrolled · Beginner</span>
+              <h3>Complete Starter Package</h3>
+              <p>40 hours of theory, practical driving, and LTO exam preparation.</p>
+              <div class="pcc-prog">
+                <div class="prog-track"><div class="prog-fill" style="width:60%"></div></div>
+                <span>60% complete</span>
+              </div>
+            </div>
+            <div class="pcc-foot">
+              <span class="pill-enrolled">In Progress</span>
+              <button class="btn btn-ghost btn-sm" onclick="gotoPage('lessons', null)">Continue →</button>
+            </div>
+          </div>
+
+          <div class="pc-card" data-cat="available"
+               onmouseenter="cardHover(this, true)"
+               onmouseleave="cardHover(this, false)">
+            <div class="pcc-thumb" style="background:linear-gradient(135deg,#0a1018,#101828);">🛡️</div>
+            <div class="pcc-body">
+              <span class="cc-level">Available · Intermediate</span>
+              <h3>Defensive Driving</h3>
+              <p>Advanced highway techniques and adverse weather driving.</p>
+              <div class="cc-meta" style="margin-top:8px;"><span>20 hrs</span><span>6 lessons</span></div>
+            </div>
+            <div class="pcc-foot">
+              <span class="cc-price" style="font-size:20px;">₱4,500</span>
+              <button class="btn btn-yellow btn-sm" onclick="showAlert('Enrollment request sent for Defensive Driving!', 'success')">Enroll</button>
+            </div>
+          </div>
+
+          <div class="pc-card" data-cat="available"
+               onmouseenter="cardHover(this, true)"
+               onmouseleave="cardHover(this, false)">
+            <div class="pcc-thumb" style="background:linear-gradient(135deg,#0a0a18,#101020);">🌙</div>
+            <div class="pcc-body">
+              <span class="cc-level">Available · Advanced</span>
+              <h3>Night &amp; Adverse Driving</h3>
+              <p>Low visibility, rain, and night driving with simulation exercises.</p>
+              <div class="cc-meta" style="margin-top:8px;"><span>12 hrs</span><span>4 lessons</span></div>
+            </div>
+            <div class="pcc-foot">
+              <span class="cc-price" style="font-size:20px;">₱3,200</span>
+              <button class="btn btn-yellow btn-sm" onclick="showAlert('Enrollment request sent for Night Driving!', 'success')">Enroll</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── BOOK A LESSON ── -->
+      <div class="p-page" id="page-schedule">
+        <div class="pg-head"><h1>Book a Lesson</h1><p>Select a date, pick a time slot, and choose your preferred instructor.</p></div>
+        <div class="booking-layout">
+
+          <div class="dash-card">
+            <div class="cal-head">
+              <span class="cal-month-name" id="cal-month-lbl">March 2025</span>
+              <div class="cal-nav-btns">
+                <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
+                <button class="cal-nav" onclick="changeMonth(1)">›</button>
+              </div>
+            </div>
+            <div class="cal-day-labels" id="cal-day-labels"></div>
+            <div class="cal-days-grid" id="cal-days-grid"></div>
+            <div id="time-slots-section" style="display:none;">
+              <div class="time-head">Available Slots — <span id="sel-date-txt" style="color:var(--y);">—</span></div>
+              <div class="time-grid" id="time-grid"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="booking-summary">
+              <div class="bs-title">Booking Summary</div>
+              <div class="bs-row"><span>Course</span><span>Complete Starter</span></div>
+              <div class="bs-row"><span>Instructor</span><span id="bs-inst">Not selected</span></div>
+              <div class="bs-row"><span>Date</span><span id="bs-date">Not selected</span></div>
+              <div class="bs-row"><span>Time</span><span id="bs-time">Not selected</span></div>
+              <div class="bs-row"><span>Duration</span><span>2 Hours</span></div>
+              <div class="bs-price">
+                <div class="bsp-amt">₱850</div>
+                <div class="bsp-lbl">per session · Remaining balance: ₱4,250</div>
+              </div>
+              <div style="padding:14px 18px;">
+                <button class="btn btn-yellow btn-full" id="book-btn" onclick="openBookModal()" disabled>Select Date &amp; Time First</button>
+              </div>
+            </div>
+
+            <div class="dash-card" style="padding:16px;">
+              <h4 class="dc-sub">Preferred Instructor</h4>
+              <label class="radio-row"><input type="radio" name="p-inst" value="Mang Cesar"  onchange="setInstructor(this.value)">Mang Cesar (Senior)</label>
+              <label class="radio-row"><input type="radio" name="p-inst" value="Sir Bobet"   onchange="setInstructor(this.value)">Sir Bobet (Road Expert)</label>
+              <label class="radio-row"><input type="radio" name="p-inst" value="Ma'am Leni"  onchange="setInstructor(this.value)">Ma'am Leni (Defensive)</label>
+              <label class="radio-row"><input type="radio" name="p-inst" value="Ma'am Rosa"  onchange="setInstructor(this.value)">Ma'am Rosa (Theory)</label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── VIDEO LESSONS ── -->
+      <div class="p-page" id="page-lessons">
+        <div class="pg-head"><h1>Video Lessons</h1><p>Stream your course videos at your own pace.</p></div>
+        <div class="lessons-layout">
+          <div>
+            <div class="video-wrap">
+              <video id="lessonVideo" class="video-player" controls preload="metadata" width="100%" style="background:#000;border-radius:8px;">
+                <source id="videoSource" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              
+              <!-- Live Video Status Indicator -->
+              <div class="video-status">
+                <div class="vs-header">
+                  <span id="vs-icon">⏸️</span>
+                  <span id="vs-status-lbl">PAUSED</span>
+                </div>
+                <div class="vs-progress">
+                  <div class="vs-time" id="vs-time-lbl">00:00 / --:--</div>
+                  <div class="vs-prog-track">
+                    <div class="vs-prog-fill" id="vs-prog-fill" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="lesson-about-card">
+                <h4 id="lesson-about-title">Road Signs &amp; Markings</h4>
+                <p id="lesson-about-desc">Learn to identify and respond to road signs, lane markings, and traffic signals as required by the LTO written examination.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-card" style="padding:0;overflow:hidden;">
+            <div class="playlist-head">Lesson Playlist</div>
+            <div class="playlist" id="playlist">
+
+              <div class="pl-item active done" onclick="playLesson(0, this)">
+                <div class="pl-num done">✓</div>
+                <div class="pl-info">
+                  <strong>Road Signs &amp; Markings</strong>
+                  <span>12:00 · Theory</span>
+                </div>
+              </div>
+
+              <div class="pl-item done" onclick="playLesson(1, this)">
+                <div class="pl-num done">✓</div>
+                <div class="pl-info">
+                  <strong>Traffic Signal Rules</strong>
+                  <span>8:45 · Theory</span>
+                </div>
+              </div>
+
+              <div class="pl-item" onclick="playLesson(2, this)">
+                <div class="pl-num">3</div>
+                <div class="pl-info">
+                  <strong>Starting &amp; Stopping Safely</strong>
+                  <span>15:20 · Practical</span>
+                </div>
+              </div>
+
+              <div class="pl-item" onclick="playLesson(3, this)">
+                <div class="pl-num">4</div>
+                <div class="pl-info">
+                  <strong>Turns &amp; Intersections</strong>
+                  <span>11:10 · Practical</span>
+                </div>
+              </div>
+
+              <div class="pl-item" onclick="playLesson(4, this)">
+                <div class="pl-num">5</div>
+                <div class="pl-info">
+                  <strong>Parking Techniques</strong>
+                  <span>9:30 · Practical</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── THEORY QUIZ ── -->
+      <div class="p-page" id="page-quiz">
+        <div class="pg-head"><h1>Theory Quiz</h1><p>Practice LTO-style questions. Use your keyboard (A B C D) or click an option.</p></div>
+        <div class="quiz-layout">
+          <div class="quiz-card">
+            <div class="quiz-top">
+              <span id="q-counter">Question 1 of 8</span>
+              <span id="q-score-lbl">Score: 0 / 0</span>
+            </div>
+            <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quiz-prog-fill" style="width:12.5%"></div></div>
+            <p class="quiz-question" id="quiz-question">Loading...</p>
+          </div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-actions">
+            <button class="btn btn-yellow" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>Next Question →</button>
+            <span class="quiz-kbd-hint">or press <kbd>Enter</kbd></span>
+            <span id="quiz-feedback"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── MY PROFILE ── -->
+      <div class="p-page" id="page-profile">
+        <div class="pg-head"><h1>My Profile</h1><p>Manage your personal information and enrollment preferences.</p></div>
+        <div class="profile-grid">
+
+          <div class="dash-card">
+            <div class="dc-head"><h3>Personal Information</h3></div>
+            <div class="profile-av-row">
+              <div class="profile-av" id="profile-av">JD</div>
+              <div>
+                <div class="profile-fullname" id="profile-fullname">Juan dela Cruz</div>
+                <div class="profile-enroll-status">Enrolled — Complete Starter Package</div>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="fg"><label>First Name</label><input type="text" value="Juan" id="pf-fname" /></div>
+              <div class="fg"><label>Last Name</label><input type="text" value="dela Cruz" id="pf-lname" /></div>
+            </div>
+            <div class="fg"><label>Email Address</label><input type="email" value="juan@email.com" /></div>
+            <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+63 9XX XXX XXXX" /></div>
+            <div class="fg"><label>Date of Birth</label><input type="date" /></div>
+            <div class="fg"><label>Home Address</label><input type="text" placeholder="Street, City, Province" /></div>
+            <button class="btn btn-yellow" onclick="saveProfile()">Save Changes</button>
+          </div>
+
+          <div class="dash-card">
+            <div class="dc-head"><h3>Enrollment Details</h3></div>
+            <div class="fg">
+              <label>Current Course</label>
+              <select onchange="">
+                <option>Complete Starter Package</option>
+                <option>Defensive Driving</option>
+                <option>Skill Refresher</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Preferred Instructor</label>
+              <select>
+                <option>Mang Cesar</option>
+                <option>Sir Bobet</option>
+                <option>Ma'am Leni</option>
+                <option>Ma'am Rosa</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Preferred Schedule</label>
+              <select>
+                <option>Morning (8AM – 12PM)</option>
+                <option>Afternoon (1PM – 5PM)</option>
+                <option>Weekends Only</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Emergency Contact</label>
+              <input type="text" placeholder="Name · Relationship · Phone Number" />
+            </div>
+            <div class="fg">
+              <label>Medical Conditions / Notes</label>
+              <textarea placeholder="Any health conditions or special requests for your instructor..."></textarea>
+            </div>
+            <button class="btn btn-ghost" onclick="showAlert('Preferences saved successfully.', 'success')">Save Preferences</button>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div><!-- /app-portal -->
+
+  <script src="script.js"></script>
+</body>
+</html>
